@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IG CLOSED MAKER | BY @sefi</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080a12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  text-align: center;
+  padding: 22px 10px;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: #8870ff;
+}
+
+.sub {
+  color: #999;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.wrap, .controls {
+  width: min(460px, calc(100% - 28px));
+  margin: auto;
+}
+
+.panel {
+  background: #151a28;
+  border: 1px solid #2b3040;
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  color: #a8adbd;
+  font-size: 13px;
+  margin: 14px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #202638;
+  color: white;
+  border: 1px solid #343b50;
+  border-radius: 9px;
+}
+
+.action {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #6656ed;
+  color: white;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.alt {
+  width: 100%;
+  padding: 12px;
+  background: #202638;
+  color: white;
+  border: 1px solid #343b50;
+  border-radius: 9px;
+  margin-top: 9px;
+}
+
+.preview-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 12px auto;
+  border: 2px solid #7964ff;
+}
+
+/* SPLASH SCREEN */
+
+#splash {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle, #28264e, #080a12 70%);
+}
+
+.logo {
+  height: 100px;
+  width: 100px;
+  border-radius: 30px;
+  object-fit: cover;
+  display: block;
+}
+
+#splash h1 {
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin: 25px 0 5px;
+}
+
+#splash p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+#splashSub {
+  font-size: 15px !important;
+}
+
+/* RESULT SCREEN */
+
+#resultScreen {
+  padding: 12px 0 25px;
+}
+
+#stage {
+  width: min(100vw, 430px);
+  aspect-ratio: 691 / 1536;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  color: white;
+  font-family: Arial, sans-serif;
+  container-type: inline-size;
+}
+
+#stage.light {
+  background: white;
+  color: #171717;
+}
+
+/* REPORT HEADER */
+
+.report-header {
+  height: 5%;
+  display: flex;
+  align-items: center;
+  gap: 3.5%;
+  padding: 0 3.1%;
+  font-size: 5cqw;
+  font-weight: bold;
+  border-bottom: 1px solid #262626;
+}
+
+.ios-back {
+  width: 5.2cqw;
+  height: 5.2cqw;
+  flex-shrink: 0;
+}
+
+/* CLOSED BAR */
+
+.closed {
+  height: 5.2%;
+  background: #08c96b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e0ffec;
+  font-size: 4cqw;
+}
+
+/* MESSAGES */
+
+.messages {
+  padding: 3.1% 3% 0;
+}
+
+.message-row {
+  display: flex;
+  gap: 2.3%;
+  align-items: flex-start;
+  margin-bottom: 7.8%;
+  min-width: 0;
+}
+
+.profile {
+  width: 11.4%;
+  aspect-ratio: 1;
+  flex: 0 0 11.4%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  font-size: 3.45cqw;
+  line-height: 1.39;
+  overflow-wrap: anywhere;
+}
+
+.time {
+  display: block;
+  color: #aaa;
+}
+
+.ig-circle {
+  width: 11.4%;
+  aspect-ratio: 1;
+  flex: 0 0 11.4%;
+  background: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.ig-logo {
+  width: 68%;
+  height: 68%;
+}
+
+.long-copy {
+  font-size: 3.45cqw;
+  line-height: 1.55;
+  margin: 0 0 5.5% 13.7%;
+  overflow-wrap: anywhere;
+}
+
+.result-time {
+  display: block;
+  color: #aaa;
+}
+
+/* DEMO LABEL */
+
+.demo-watermark {
+  position: absolute;
+  right: 2%;
+  top: 0.8%;
+  color: #aaa;
+  font-size: 1.8cqw;
+  opacity: .8;
+  pointer-events: none;
+}
+
+/* MORE OPTIONS */
+
+.more-area {
+  position: absolute;
+  bottom: 9%;
+  height: 8%;
+  width: 100%;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  padding: 0 3%;
+}
+
+.more-button {
+  width: 100%;
+  height: 55%;
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  background: #4d55ed;
+  font-size: 3.5cqw;
+}
+
+/* FIVE NAVIGATION ICONS */
+
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 2.5%;
+  background: #000;
+  border-top: 1px solid #262626;
+}
+
+.bottom-nav svg {
+  width: 6.8%;
+  height: 70%;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.bottom-nav img {
+  width: 6.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* LIGHT MODE */
+
+#stage.light .report-header {
+  border-color: #ddd;
+}
+
+#stage.light .message,
+#stage.light .long-copy {
+  color: #171717;
+}
+
+#stage.light .time,
+#stage.light .result-time {
+  color: #777;
+}
+
+#stage.light .more-area {
+  border-color: #ddd;
+}
+
+@media (min-width: 600px) {
+  #stage {
+    width: 430px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+
+<section id="splash">
+
+  <img
+    id="splashAvatar"
+    class="logo"
+    src="145789.jpg"
+    alt="Splash profile"
+  >
+
+  <h1>IG CLOSED MAKER</h1>
+
+  <p id="splashSub">BY @sefi</p>
+
+  <p>Independent demonstration mockup</p>
+
+  <button
+    class="action"
+    style="width:190px"
+    onclick="openEditor()"
+  >
+    GET STARTED
+  </button>
+
+</section>
+
+
+<!-- EDITOR -->
+
+<section id="editor" class="hidden">
+
+  <header>
+    <div class="brand">IG CLOSED <span>MAKER</span></div>
+    <div class="sub">BY @sefi</div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="panel">
+      <b>Appearance</b>
+
+      <button class="alt" onclick="toggleEditorTheme()">
+        Toggle light / dark mode
+      </button>
+    </div>
+
+    <div class="panel">
+
+      <h3>Profile information</h3>
+
+      <img
+        id="avatarPreview"
+        class="preview-avatar"
+        src="https://placehold.co/200x200/28243c/ffffff?text=PFP"
+        alt="Profile preview"
+      >
+
+      <label>Profile picture (both positions)</label>
+
+      <input
+        type="file"
+        id="profileUpload"
+        accept="image/*"
+        onchange="readImage(event)"
+      >
+
+      <label>Username</label>
+
+      <input
+        id="username"
+        value="doglescud"
+        maxlength="60"
+      >
+
+      <label>Time</label>
+
+      <input
+        id="time"
+        value="22 hours ago"
+        maxlength="40"
+      >
+
+      <label>Report reason</label>
+
+      <select id="reason">
+        <option value="spam">spam</option>
+        <option value="hate speech or symbols">hate speech or symbols</option>
+        <option value="suicide or self-injury">suicide or self-injury</option>
+        <option value="impersonation">impersonation</option>
+        <option value="bullying or harassment">bullying or harassment</option>
+        <option value="sale of illegal or regulated goods">sale of illegal or regulated goods</option>
+        <option value="nudity or sexual activity">nudity or sexual activity</option>
+      </select>
+
+    </div>
+
+    <div class="panel">
+
+      <h3>Result appearance</h3>
+
+      <select id="resultTheme">
+        <option value="dark">Dark mode</option>
+        <option value="light">Light mode</option>
+      </select>
+
+      <button class="action" onclick="makeResult()">
+        MAKE DEMO RESULT
+      </button>
+
+    </div>
+
+  </main>
+</section>
+
+
+<!-- RESULT SCREEN -->
+
+<section id="resultScreen" class="hidden">
+
+  <header>
+    <div class="brand">IG CLOSED <span>MAKER</span></div>
+    <div class="sub">BY @sefi</div>
+  </header>
+
+  <div id="stage">
+
+    <div class="demo-watermark">DEMO MOCKUP</div>
+
+    <!-- REPORT HEADER -->
+
+    <div class="report-header">
+
+      <svg class="ios-back" viewBox="0 0 32 32">
+        <path
+          d="M19 4L7 16L19 28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8 16H29"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <span>Report</span>
+
+    </div>
+
+    <!-- CLOSED BAR -->
+
+    <div class="closed">Closed</div>
+
+    <!-- MESSAGES -->
+
+    <div class="messages">
+
+      <!-- FIRST MESSAGE -->
+
+      <div class="message-row">
+
+        <img
+          id="mainAvatar"
+          class="profile"
+          src="https://placehold.co/200x200/28243c/ffffff?text=PFP"
+          alt="Uploaded profile picture"
+        >
+
+        <div class="message">
+
+          You anonymously reported
+          <span id="nameOne">doglescud</span>
+          for <span id="reasonText">hate speech or symbols</span>.
+
+          <span class="time" id="timeOne">
+            22 hours ago
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- SECOND MESSAGE -->
+
+      <div class="message-row">
+
+        <div class="ig-circle">
+
+          <svg class="ig-logo" viewBox="0 0 100 100">
+
+            <defs>
+              <linearGradient
+                id="igGradient"
+                x1="0"
+                y1="1"
+                x2="1"
+                y2="0"
+              >
+                <stop offset="0%" stop-color="#ffcc45"/>
+                <stop offset="45%" stop-color="#f04b72"/>
+                <stop offset="100%" stop-color="#9347d9"/>
+              </linearGradient>
+            </defs>
+
+            <rect
+              x="12"
+              y="12"
+              width="76"
+              height="76"
+              rx="22"
+              fill="none"
+              stroke="url(#igGradient)"
+              stroke-width="9"
+            />
+
+            <circle
+              cx="50"
+              cy="50"
+              r="18"
+              fill="none"
+              stroke="url(#igGradient)"
+              stroke-width="9"
+            />
+
+            <circle
+              cx="73"
+              cy="27"
+              r="6"
+              fill="#b64bc0"
+            />
+
+          </svg>
+
+        </div>
+
+        <div class="message">
+
+          <strong>
+            We've removed
+            <span id="nameHeading">doglescud</span>'s account because it goes against our Community Standards.
+          </strong>
+
+        </div>
+
+      </div>
+
+      <!-- THIRD PARAGRAPH -->
+
+      <p class="long-copy">
+
+        Thank you for reporting this account. We've removed it from Instagram because it goes against our Community Standards.
+
+      </p>
+
+      <!-- FOURTH PARAGRAPH -->
+
+      <p class="long-copy">
+
+        Reports like yours are an important part of making Instagram a safe and welcoming place for everyone.
+
+        <span class="result-time" id="timeTwo">
+          22 hours ago
+        </span>
+
+      </p>
+
+    </div>
+
+    <!-- MORE OPTIONS -->
+
+    <div class="more-area">
+
+      <button
+        class="more-button"
+        onclick="demoOptions()"
+      >
+        More options
+      </button>
+
+    </div>
+
+    <!-- FIVE NAVIGATION ICONS -->
+
+    <div class="bottom-nav">
+
+      <!-- HOME -->
+      <svg viewBox="0 0 40 40">
+        <path d="M3.5 18L20 4L36.5 18V35H24V24H16V35H3.5Z"/>
+      </svg>
+
+      <!-- SEARCH -->
+      <svg viewBox="0 0 40 40">
+        <circle cx="17" cy="17" r="12.5"/>
+        <path d="M26 26L36 36"/>
+      </svg>
+
+      <!-- CREATE -->
+      <svg viewBox="0 0 40 40">
+        <rect x="4" y="4" width="32" height="32" rx="9"/>
+        <path d="M20 12V28M12 20H28"/>
+      </svg>
+
+      <!-- REELS -->
+      <svg viewBox="0 0 40 40">
+        <rect x="3.5" y="5" width="33" height="30" rx="8"/>
+        <path d="M4 14H36"/>
+        <path d="M10 5L17 14"/>
+        <path d="M21 5L28 14"/>
+        <path d="M17 18L27 24L17 30Z"/>
+      </svg>
+
+      <!-- PROFILE -->
+      <img
+        id="cornerAvatar"
+        src="https://placehold.co/200x200/28243c/ffffff?text=PFP"
+        alt="Uploaded profile picture"
+      >
+
+    </div>
+
+  </div>
+
+  <!-- CONTROLS -->
+
+  <div class="controls">
+
+    <button class="action" onclick="exportPNG()">
+      EXPORT PNG
+    </button>
+
+    <button class="alt" onclick="editAgain()">
+      EDIT AGAIN
+    </button>
+
+    <button class="alt" onclick="toggleResultTheme()">
+      TOGGLE RESULT THEME
+    </button>
+
+  </div>
+
+</section>
+
+
+<script>
+
+/* PROFILE IMAGE */
+
+let profilePhoto =
+  "https://placehold.co/200x200/28243c/ffffff?text=PFP";
+
+
+/* OPEN EDITOR */
+
+function openEditor() {
+  document.getElementById("splash").classList.add("hidden");
+  document.getElementById("editor").classList.remove("hidden");
+}
+
+
+/* EDITOR THEME */
+
+function toggleEditorTheme() {
+  document.body.classList.toggle("light");
+}
+
+
+/* RESULT THEME */
+
+function toggleResultTheme() {
+  document.getElementById("stage").classList.toggle("light");
+}
+
+
+/* PROFILE IMAGE UPLOAD
+   ONE IMAGE FOR BOTH PROFILE POSITIONS
+   SPLASH IMAGE IS NOT CHANGED
+*/
+
+function readImage(event) {
+
+  const file = event.target.files[0];
+
+  if (!file || !file.type.startsWith("image/")) {
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    profilePhoto = e.target.result;
+
+    document.getElementById("avatarPreview").src = profilePhoto;
+    document.getElementById("mainAvatar").src = profilePhoto;
+    document.getElementById("cornerAvatar").src = profilePhoto;
+
+  };
+
+  reader.readAsDataURL(file);
+}
+
+
+/* MAKE RESULT */
+
+function makeResult() {
+
+  const name =
+    document.getElementById("username").value.trim() || "doglescud";
+
+  const time =
+    document.getElementById("time").value.trim() || "22 hours ago";
+
+  const reason =
+    document.getElementById("reason").value;
+
+  /* UPDATE BOTH USERNAME POSITIONS */
+
+  document.getElementById("nameOne").textContent = name;
+  document.getElementById("nameHeading").textContent = name;
+
+  /* UPDATE REASON */
+
+  document.getElementById("reasonText").textContent = reason;
+
+  /* UPDATE BOTH TIMES */
+
+  document.getElementById("timeOne").textContent = time;
+  document.getElementById("timeTwo").textContent = time;
+
+  /* UPDATE BOTH PROFILE PICTURES */
+
+  document.getElementById("mainAvatar").src = profilePhoto;
+  document.getElementById("cornerAvatar").src = profilePhoto;
+
+  /* APPLY THEME */
+
+  document.getElementById("stage").classList.toggle(
+    "light",
+    document.getElementById("resultTheme").value === "light"
+  );
+
+  /* SHOW RESULT */
+
+  document.getElementById("editor").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+}
+
+
+/* EDIT AGAIN */
+
+function editAgain() {
+
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("editor").classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+}
+
+
+/* MORE OPTIONS */
+
+function demoOptions() {
+  alert("Demonstration mockup only. No Instagram actions are connected.");
+}
+
+
+/* EXPORT PNG */
+
+async function exportPNG() {
+
+  if (!window.html2canvas) {
+    alert("Please check your internet connection.");
+    return;
+  }
+
+  try {
+
+    const canvas = await html2canvas(
+      document.getElementById("stage"),
+      {
+        scale: 2,
+        backgroundColor: null,
+        useCORS: true
+      }
+    );
+
+    const link = document.createElement("a");
+
+    link.download = "sefi-demo-mockup.png";
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+  } catch (error) {
+
+    console.error(error);
+    alert("Export failed. Please try again.");
+
+  }
+}
+
+</script>
+
+</body>
+</html>
